@@ -99,6 +99,7 @@ sampled, and `meta.json` with the software and hardware versions. Server logs st
 | `bench.yaml` | machines (grouped by `family`), models with their build on each machine, and tests |
 | `machines.example.yaml` | template for `machines.yaml`: ssh targets and power plugs |
 | `tools/loadgen.py` | the benchmark client for machines without vLLM |
+| `tools/mlx-server.py` | benchmark wrapper around `mlx_lm.server` for Apple silicon |
 | `tools/image_bench.py` | the text-to-image benchmark client |
 | `tools/video_bench.py` | the text-to-video benchmark client |
 | `tools/powerlog.py` | optional continuous plug logger |

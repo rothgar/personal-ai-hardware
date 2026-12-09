@@ -375,23 +375,30 @@ class MLXLauncher:
     """Apple silicon: `mlx_lm.server` (run with uvx, so the Mac needs only uv). Per model: `serve` (an MLX repo,
     e.g. mlx-community/...-4bit) and `weights_gb`; a model that would not fit this Mac's memory is skipped."""
 
+    _SERVER_PAT = r"(mlx-server\.py|mlx_lm\.server) --model "
+
     def __init__(self, remote: Remote, mc: dict):
         self.r, self.mc, self.port = remote, mc, mc["port"]
-        self.server = mc.get("server", "uvx --from mlx-lm mlx_lm.server")
+        self.pkg = mc.get("mlx_lm", "mlx-lm>=0.32.2")
+        self.server = mc.get("server", f"uvx --from {shlex.quote(self.pkg)} python {shlex.quote(mc['remote_dir'])}/mlx-server.py")
         self.memory_gb = 0.0
 
     def setup(self) -> None:
         self.r.run(f"mkdir -p {self.mc['remote_dir']}")
+        self.r.push(ROOT / "tools" / "mlx-server.py", self.mc["remote_dir"])
 
     def running(self) -> list[str]:
-        out = self.r.run("pgrep -fl mlx_lm.server", check=False).stdout or ""
+        out = self.r.run(f"pgrep -fl '{self._SERVER_PAT}'", check=False).stdout or ""
         return [ln.strip() for ln in out.splitlines() if ln.strip()]
 
     def environment(self) -> dict:
         info = {}
+        pkg = shlex.quote(self.pkg)
         for key, cmd in {"model": "sysctl -n hw.model", "chip": "sysctl -n machdep.cpu.brand_string",
                          "memory_bytes": "sysctl -n hw.memsize", "macos": "sw_vers -productVersion",
-                         "mlx_lm": "uvx --from mlx-lm python -c 'import mlx_lm; print(mlx_lm.__version__)'"}.items():
+                         "wired_limit_mb": "sysctl -n iogpu.wired_limit_mb",
+                         "mlx": f"uvx --from {pkg} python -c 'import mlx.core as mx; print(mx.__version__)'",
+                         "mlx_lm": f"uvx --from {pkg} python -c 'import mlx_lm; print(mlx_lm.__version__)'"}.items():
             info[key] = (self.r.run(cmd, check=False).stdout or "").strip().splitlines()[-1:] or [""]
             info[key] = info[key][0]
         if info.get("memory_bytes", "").isdigit():
@@ -409,9 +416,12 @@ class MLXLauncher:
 
     def start(self, m: dict, timeout: float, log_path: Path) -> None:
         self.stop(m)
+        # Cap retained prompt caches so sequential workloads do not hoard tens of GB of dead KV tensors
+        # (argparse takes the last value, so per-model `args` still override this).
+        args = ["--prompt-cache-size", "1", *map(str, m.get("args", []))]
         logf = f"{self.mc['remote_dir']}/mlx-server.log"
         self.r.run(f"nohup {self.server} --model {shlex.quote(m['serve'])} --host 127.0.0.1 --port {self.port} "
-                   f"{' '.join(map(shlex.quote, map(str, m.get('args', []))))} > {logf} 2>&1 < /dev/null &",
+                   f"{' '.join(map(shlex.quote, args))} > {logf} 2>&1 < /dev/null &",
                    check=False, timeout=60)
         wait_ready(self, timeout, log_path)
 
@@ -419,7 +429,12 @@ class MLXLauncher:
         return self.r.run(f"tail -n 300 {self.mc['remote_dir']}/mlx-server.log", check=False).stdout or ""
 
     def stop(self, m: dict) -> None:
-        self.r.run("pkill -f mlx_lm.server; sleep 2", check=False, timeout=60)
+        self.r.run(
+            f"pkill -f '{self._SERVER_PAT}' || true; "
+            f"for _ in $(seq 1 15); do pgrep -f '{self._SERVER_PAT}' >/dev/null || exit 0; sleep 1; done; "
+            f"pkill -9 -f '{self._SERVER_PAT}' || true; sleep 1",
+            check=False, timeout=60,
+        )
 
 
 LAUNCHERS = {"tt": TTLauncher, "vllm-docker": VLLMDockerLauncher, "mlx": MLXLauncher}
@@ -448,12 +463,16 @@ def ram_needed(weights_gb: float) -> tuple[int, int]:
 
 # ---------------------------------------------------------------------------------------------------- clients
 
-def served_model_id(r: Remote, port: int, pm: dict) -> str:
+def served_model_id(r: Remote, port: int, pm: dict, exact: bool = False) -> str:
     if pm.get("served_name"):
         return pm["served_name"]
     out = r.run(f"curl -fsS http://127.0.0.1:{port}/v1/models", timeout=30).stdout
     ids = [m["id"] for m in json.loads(out)["data"]]
-    return pm["serve"] if pm["serve"] in ids else ids[0]   # mlx_lm.server lists every cached model
+    if pm["serve"] in ids:
+        return pm["serve"]
+    if exact:
+        raise RuntimeError(f"expected {pm['serve']!r} in /v1/models, got {ids[:5]}")
+    return ids[0]
 
 
 def bench_cmd(mc: dict, d: dict, model: dict, pm: dict, served: str, isl: int, osl: int, conc: int,
@@ -547,7 +566,7 @@ def cmd_run(cfg: dict, a: argparse.Namespace) -> int:
                 launcher.repair(model)
                 launcher.start(pm, d["serve_timeout_s"], local / "serve-retry.log")
             boot_s = time.monotonic() - t0
-            served = "DRY" if a.dry_run else served_model_id(r, mc["port"], pm)
+            served = "DRY" if a.dry_run else served_model_id(r, mc["port"], pm, exact=(mc["launcher"] == "mlx"))
             log(f"   ready in {boot_s:.0f}s as {served!r}")
             r.run(f"mkdir -p {remote_out}")
 
@@ -579,8 +598,12 @@ def cmd_run(cfg: dict, a: argparse.Namespace) -> int:
                         # the shared prefix depends on the seed and the prompt count, so prime with both: n requests
                         # of the prefix plus 16 tokens (the first one fills the cache), unmeasured
                         log(f"   {w['name']} c={conc}: priming the shared {w['prefix']}-token prefix")
-                        r.run(bench_cmd(mc, d, model, pm, served, w["prefix"] + 16, 16, 1, n, remote_out, "prime.json",
-                                        {}, w["prefix"], seed), timeout=d["request_timeout_s"] * n, check=False)
+                        pres = r.run(bench_cmd(mc, d, model, pm, served, w["prefix"] + 16, 16, 1, n, remote_out, "prime.json",
+                                               {}, w["prefix"], seed), timeout=d["request_timeout_s"] * n, check=False)
+                        if pres.returncode != 0:
+                            failures += 1
+                            log(f"   !! prime failed ({pres.returncode}), skipping {w['name']} c={conc}")
+                            continue
                     fname = f"{w['name']}_isl{w['isl']}_osl{w['osl']}_c{conc}.json"
                     meta = {"machine": a.machine, "hardware": mc["hardware"], "model_id": model["id"],
                             "workload": w["name"], "serve": pm["serve"], "boot_s": round(boot_s), "seed": seed,
