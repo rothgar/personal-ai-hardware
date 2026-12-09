@@ -3,7 +3,7 @@
 machines:
   qb2:
     ssh: qb2                          # an ssh target (a Host in ~/.ssh/config, or user@host)
-    power_plugs: [192.0.2.10]         # Shelly Gen2+ plugs the machine is plugged into (optional; summed)
+    power_plugs: [192.0.2.10]         # Shelly plugs (Gen1 or Gen2+) the machine is plugged into (optional, summed)
   p150:
     ssh: user@workstation
     power_plugs: [192.0.2.13]         # the workstation's wall power (the card can't be measured on its own)

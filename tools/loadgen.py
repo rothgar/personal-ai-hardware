@@ -8,8 +8,9 @@
 Takes the same flags bench.py passes to vllm and writes the same result fields: random prompts of exactly
 --random-input-len tokens (after an optional shared --random-prefix-len), --random-output-len tokens requested
 with ignore_eos, --max-concurrency requests in flight, streamed over an OpenAI-compatible API. TTFT is the time
-to the first streamed text; TPOT is (latency - TTFT) / (output tokens - 1) per request; output tokens come from
-the server's usage report when it sends one, else from the streamed chunks.
+to the first streamed token choice (skipping role-only chat frames and empty closing frames), latency ends at the last
+token choice, and output tokens come from the server's usage report when it sends one (failing if truncated under
+--ignore-eos), else from the streamed chunks. [DONE] is required.
 """
 
 import argparse
@@ -31,21 +32,28 @@ def load_tokenizer(names: list[str]):
     from tokenizers import Tokenizer
     for name in names:
         try:
-            return Tokenizer.from_file(hf_hub_download(name, "tokenizer.json"))
+            return Tokenizer.from_file(hf_hub_download(name, "tokenizer.json")), name
         except Exception as e:  # a repo without tokenizer.json (or gated): try the next one
             print(f"tokenizer {name}: {e}", file=sys.stderr)
     sys.exit(f"no tokenizer.json in {names}")
 
 
 def random_text(tok, rng, vocab, n: int) -> str:
-    """Text that encodes to exactly n tokens (or as close as decode/re-encode allows)."""
-    ids = [rng.choice(vocab) for _ in range(n)]
+    """Text that encodes to exactly n tokens (contiguous allowed IDs from a random offset, matching vllm)."""
+    if n <= 0:
+        return ""
+    off = rng.randrange(len(vocab))
+    ids = [vocab[(off + i) % len(vocab)] for i in range(n)]
     for _ in range(8):  # decoding then re-encoding changes the count a little: settle on exactly n tokens
         text = tok.decode(ids)
         ids = tok.encode(text, add_special_tokens=False).ids
         if len(ids) == n:
             break
-        ids = ids[:n] + [rng.choice(vocab) for _ in range(n - len(ids))]
+        if len(ids) > n:
+            ids = ids[:n]
+        else:
+            off = rng.randrange(len(vocab))
+            ids = ids + [vocab[(off + i) % len(vocab)] for i in range(n - len(ids))]
     return tok.decode(ids)
 
 
@@ -64,16 +72,16 @@ def make_prompts(tok, n: int, isl: int, prefix_len: int = 0, seed: int = 0) -> l
     return prompts
 
 
-def one_request(url, model, prompt, osl, temperature, chat) -> dict:
+def one_request(url, model, prompt, osl, temperature, chat, ignore_eos: bool = True) -> dict:
     u = urlparse(url)
-    body = {"model": model, "max_tokens": osl, "stream": True, "ignore_eos": True,
+    body = {"model": model, "max_tokens": osl, "stream": True, "ignore_eos": ignore_eos,
             "stream_options": {"include_usage": True}}
     if temperature is not None:
         body["temperature"] = temperature
     body |= {"messages": [{"role": "user", "content": prompt}]} if chat else {"prompt": prompt}
     conn = http.client.HTTPConnection(u.hostname, u.port or 80, timeout=3600)
     t0 = time.perf_counter()
-    first, stamps, chunks, usage = None, [], 0, None
+    done, first, last, stamps, chunks, usage = False, None, None, [], 0, None
     try:
         conn.request("POST", u.path, json.dumps(body), {"Content-Type": "application/json"})
         resp = conn.getresponse()
@@ -85,25 +93,33 @@ def one_request(url, model, prompt, osl, temperature, chat) -> dict:
                 continue
             data = line[5:].strip()
             if data == "[DONE]":
+                done = True
                 break
             msg = json.loads(data)
             usage = msg.get("usage") or usage
             for c in msg.get("choices", []):
-                text = c.get("text") or (c.get("delta") or {}).get("content") or ""
-                if text:
+                d = c.get("delta") or {}
+                text = (d.get("content") or d.get("reasoning") or d.get("reasoning_content")) if chat else c.get("text")
+                if text or (c.get("finish_reason") is None and ("role" not in d if chat else "text" in c)):
                     now = time.perf_counter()
                     first = first or now
+                    last = now
                     stamps.append(now)
+                if text:
                     chunks += 1
     except Exception as e:
         return {"ok": False, "error": str(e)}
     finally:
         conn.close()
-    end = time.perf_counter()
-    if first is None:
+    if not done:
+        return {"ok": False, "error": "stream ended before [DONE]"}
+    if first is None or last is None:
         return {"ok": False, "error": "no tokens streamed"}
-    out = (usage or {}).get("completion_tokens") or chunks
-    ttft, lat = first - t0, end - t0
+    comp = (usage or {}).get("completion_tokens")
+    if ignore_eos and comp is not None and comp != osl:
+        return {"ok": False, "error": f"truncated completion: got {comp}/{osl} tokens"}
+    out = comp if comp is not None else chunks
+    ttft, lat = first - t0, last - t0
     return {"ok": True, "ttft": ttft, "latency": lat, "output_tokens": out,
             "tpot": (lat - ttft) / (out - 1) if out > 1 else 0.0,
             "itl": [b - a for a, b in zip(stamps, stamps[1:])]}
@@ -115,7 +131,10 @@ def summarize(name: str, values: list[float], pcts: list[int]) -> dict:
     out = {f"mean_{name}_ms": statistics.fmean(ms), f"median_{name}_ms": statistics.median(ms),
            f"std_{name}_ms": statistics.pstdev(ms)}
     for p in pcts:
-        out[f"p{p}_{name}_ms"] = s[min(len(s) - 1, int(round(p / 100 * (len(s) - 1))))]
+        pos = p / 100 * (len(s) - 1)
+        lo = int(pos)
+        hi = min(lo + 1, len(s) - 1)
+        out[f"p{p}_{name}_ms"] = s[lo] + (s[hi] - s[lo]) * (pos - lo)
     return out
 
 
@@ -147,13 +166,13 @@ def main() -> None:
 
     chat = a.backend == "openai-chat"
     url = a.base_url.rstrip("/") + (a.endpoint or ("/v1/chat/completions" if chat else "/v1/completions"))
-    tok = load_tokenizer(a.tokenizer)
+    tok, tok_name = load_tokenizer(a.tokenizer)
     prompts = make_prompts(tok, a.num_prompts, a.random_input_len, a.random_prefix_len, a.seed)
     pcts = [int(x) for x in a.metric_percentiles.split(",")]
 
     results, lock = [], threading.Lock()
     def work(pr):
-        r = one_request(url, a.model, pr[0], a.random_output_len, a.temperature, chat)
+        r = one_request(url, a.model, pr[0], a.random_output_len, a.temperature, chat, a.ignore_eos)
         r["input_tokens"] = pr[1]
         with lock:
             results.append(r)
@@ -167,7 +186,7 @@ def main() -> None:
     in_tokens = sum(r["input_tokens"] for r in ok)
     res = {
         "date": dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S"), "client": "bench loadgen.py",
-        "backend": a.backend, "model_id": a.model, "tokenizer_id": a.tokenizer[0], "num_prompts": a.num_prompts,
+        "backend": a.backend, "model_id": a.model, "tokenizer_id": tok_name, "num_prompts": a.num_prompts,
         "request_rate": a.request_rate, "max_concurrency": a.max_concurrency, "duration": duration,
         "completed": len(ok), "failed": len(results) - len(ok),
         "total_input_tokens": in_tokens, "total_output_tokens": out_tokens,
@@ -188,7 +207,7 @@ def main() -> None:
         d = Path(a.result_dir).expanduser()
         d.mkdir(parents=True, exist_ok=True)
         (d / a.result_filename).write_text(json.dumps(res, indent=2))
-    sys.exit(0 if ok else 1)
+    sys.exit(0 if ok and len(ok) == len(results) else 1)
 
 
 if __name__ == "__main__":
