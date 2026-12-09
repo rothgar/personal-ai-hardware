@@ -31,6 +31,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 import zlib
 from pathlib import Path
@@ -119,16 +120,29 @@ class Remote:
 # ---------------------------------------------------------------------------------------------------- power
 
 class PowerMeter:
-    """Samples Shelly Gen2+ plugs (`power_plugs`, summed) once a second while a workload runs."""
+    """Samples Shelly Gen1 (`/meter/0`) and Gen2+ (`/rpc/Switch.GetStatus?id=0`) plugs once a second while a workload runs."""
+
+    _gen1: set[str] = set()
 
     def __init__(self, plugs: list[str]):
         self.plugs, self.samples, self._stop = plugs, [], threading.Event()
         self._thread: threading.Thread | None = None
 
-    @staticmethod
-    def read(plug: str) -> float:
-        with urllib.request.urlopen(f"http://{plug}/rpc/Switch.GetStatus?id=0", timeout=2) as r:
-            return float(json.load(r)["apower"])
+    @classmethod
+    def read(cls, plug: str) -> float:
+        if plug not in cls._gen1:
+            try:
+                with urllib.request.urlopen(f"http://{plug}/rpc/Switch.GetStatus?id=0", timeout=2) as r:
+                    return float(json.load(r)["apower"])
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                cls._gen1.add(plug)
+        with urllib.request.urlopen(f"http://{plug}/meter/0", timeout=2) as r:
+            d = json.load(r)
+            if d.get("is_valid") is False:
+                raise ValueError("invalid meter reading")
+            return float(d["power"])
 
     def _loop(self) -> None:
         while not self._stop.is_set():
@@ -148,6 +162,8 @@ class PowerMeter:
 
     def __exit__(self, *_) -> None:
         if self._thread:
+            if any(p in self._gen1 for p in self.plugs):
+                time.sleep(2.0)  # Gen1 HLW8012 /meter/0 lags real load by ~2s
             self._stop.set()
             self._thread.join()
             self.end = time.time()
@@ -168,7 +184,7 @@ def wall_watts(result: dict, power_file: Path) -> float | None:
     if p.get("wall_w") is not None:                         # imported results carry the mean directly
         return p["wall_w"]
     end, dur = p["window"][1], result.get("duration") or 0
-    ws = [w for t, w in p["samples"] if end - dur - 1 <= t <= end]
+    ws = [w for t, w in p["samples"] if end - dur - 0.1 <= t <= end]
     return round(sum(ws) / len(ws), 1) if ws and len(ws) >= 0.5 * dur else None
 
 
