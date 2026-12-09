@@ -816,7 +816,10 @@
     const labels = svg.append('g');
     const lab = labels.selectAll('g').data(groups).join('g');
     lab.append('text').attr('class', 'qx-strong').attr('y', -2).text((d) => d[0]);
-    lab.append('text').attr('y', 17).text((d) => `${d[1][0].arch} · ${d[1][0].weights} · ${QB.size(d[1][0])}`);
+    lab.append('text').attr('y', 17).text((d) => {
+      const ws = new Set(d[1].map((r) => r.weights || ''));
+      return ws.size === 1 && !ws.has('') ? `${d[1][0].arch} · ${[...ws][0]} · ${QB.size(d[1][0])}` : `${d[1][0].arch} · ${QB.size(d[1][0])}`;
+    });
     const left = Math.min(W * 0.45, d3.max(lab.nodes(), (n) => n.getBBox().width) + 14);
     const right = 12;
     lab.attr('transform', (_, i) => `translate(0,${top + i * rowH + rowH / 2})`);
@@ -850,6 +853,7 @@
         [QB.color(r.system), 'Tokens per joule', QB.fmtJ(r.tpj)],
         [null, 'Total output', `${QB.fmt1(r.total)} tok/s`],
         [null, 'Wall power', `${QB.fmt0(r.watts)} W`],
+        ...(r.weights ? [[null, 'Weights', r.weights]] : []),
         [null, 'Parameters', QB.size(r)],
       ]))
       .on('mouseleave', () => tip.hide());
