@@ -1,0 +1,21 @@
+{
+  "machine": "mac-studio-m5-max-128gb",
+  "hardware": "Apple Mac Studio (M5 Max, 18-core CPU, 40-core GPU, 128 GB unified memory, 1 TB SSD)",
+  "model": "qwen3-coder-30b-a3b",
+  "hf_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+  "serve": {
+    "serve": "mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit",
+    "weights": "MLX 4-bit",
+    "weights_gb": 17.2
+  },
+  "started": "20261209-111809",
+  "environment": {
+    "model": "Mac17,14",
+    "chip": "Apple M5 Max",
+    "memory_bytes": "137438953472",
+    "macos": "27.2.1",
+    "wired_limit_mb": "114688",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.2"
+  }
+}
