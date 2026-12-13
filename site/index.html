@@ -85,6 +85,8 @@
   .qx-legend .qx-break { flex-basis: 100%; height: 0; }
   .qx .qx-legend .qx-fam[aria-pressed="false"] { border-style: solid; border-color: transparent; }
   .qx .qx-legend .qx-reset { text-decoration: underline; background: transparent; border: 0; padding: 0; color: var(--color-fg); }
+  .qx-legend-title { flex-basis: 100%; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+  .qx-model-legend { flex-basis: 100%; padding-top: var(--cds-gap-md); border-top: 1px solid var(--color-border-line); }
   .qx-legend-hint { flex-basis: 100%; font-size: var(--cds-font-size-small, 0.8rem); color: var(--color-fg-muted); }
   .qx-section { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
   .qx-section > h2 { font-size: var(--cds-font-size-title); font-family: var(--font-anthropic-serif); font-weight: 400; font-weight: var(--cds-font-weight-medium); margin: 0; }
@@ -209,7 +211,8 @@
       <label class="qx-check"><input type="checkbox" id="kind-card" checked> Cards &amp; components</label>
       <span class="qx-budget-note" id="budget-note">US list prices (MSRP), November 2026. Card prices don't include the computer around them.</span>
     </fieldset>
-    <div class="qx-legend" id="legend" aria-label="Systems and architectures"></div>
+    <div class="qx-legend" id="legend" aria-label="Systems"></div>
+    <div class="qx-legend qx-model-legend" id="model-legend" aria-label="Models and architectures"></div>
     <div class="qx-seg" role="group" aria-label="Users in the power test">
       <button type="button" data-users="1" aria-pressed="false">1 user</button>
       <button type="button" data-users="16" aria-pressed="true">16 users</button>
@@ -419,6 +422,17 @@
     };
     // systems hidden with the legend's toggles (the `hide` param, '|'-separated)
     const legendHidden = () => new Set((dash.params().hide || '').split('|').filter(Boolean));
+    // models hidden with the model legend's toggles (the `hidem` param, '|'-separated)
+    const modelsHidden = () => new Set((dash.params().hidem || '').split('|').filter(Boolean));
+    // every model with something to chart, by architecture (Dense, MoE, Hybrid MoE) then name
+    const MODELS = () => {
+      const d = dash.data('results');
+      if (d.status !== 'ok') return [];
+      const arch = new Map();
+      for (const r of d.data) if ((r.tok_per_j !== '' || r.workload !== 'power') && !arch.has(r.model)) arch.set(r.model, r.arch);
+      return [...arch].map(([id, a]) => ({ id, arch: a }))
+        .sort((a, b) => rank(ARCH, a.arch) - rank(ARCH, b.arch) || a.id.localeCompare(b.id));
+    };
     // the budget filter: `budget` (max US$, absent = any) and `kinds` ('system', 'card', both by default). A system
     // with no price in the data is never ruled out by price.
     const priceOf = (s) => {
@@ -464,8 +478,8 @@
     const rows = () => {
       const d = dash.data('results');
       if (d.status !== 'ok') return null;
-      const h = hidden();
-      return d.data.filter((r) => !h.has(r.system)).map((r) => ({
+      const h = hidden(), hm = modelsHidden();
+      return d.data.filter((r) => !h.has(r.system) && !hm.has(r.model)).map((r) => ({
         ...r, users: +r.users, isl: +r.isl, osl: +r.osl,
         decode: num(r.decode_tok_s_user), total: num(r.total_tok_s), ttft: num(r.ttft_ms),
         e2e: num(r.e2e_ms), reqs: num(r.req_s),
@@ -536,7 +550,7 @@
       return false;
     }
     const strip = (sel) => sel.attr('font-size', null).attr('font-family', null);
-    return { SYS, ALL, hidden, legendHidden, excludedWhy, priceOf, budget, familyOf, ARCH, color, hollow, paint, rows, symbol, fmtJ, fmt1, fmt0, fmtP, size, users, logTicks, thin, tip, begin, strip };
+    return { SYS, ALL, MODELS, hidden, legendHidden, modelsHidden, excludedWhy, priceOf, budget, familyOf, ARCH, color, hollow, paint, rows, symbol, fmtJ, fmt1, fmt0, fmtP, size, users, logTicks, thin, tip, begin, strip };
   })();
 </script>
 
@@ -653,13 +667,12 @@
     .catch(() => { /* offline or rate limited: the buttons still link to the repo */ });
   // legend and the users toggle
   const legend = document.getElementById('legend');
-  for (const a of QB.ARCH) {
-    const span = document.createElement('span');
+  // an architecture's chart symbol (square, circle, diamond), for the model legend
+  const archIcon = (a) => {
     const svg = d3.create('svg').attr('width', 12).attr('height', 12).attr('aria-hidden', 'true');
     svg.append('path').attr('transform', 'translate(6,6)').attr('d', d3.symbol(QB.symbol(a), 60)()).attr('fill', 'var(--color-fg-muted)');
-    span.append(svg.node(), a);
-    legend.appendChild(span);
-  }
+    return svg.node();
+  };
   const seg = document.querySelector('.qx-seg');
   seg.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-users]');
@@ -723,6 +736,11 @@
     const systems = QB.ALL(), h = QB.hidden(), grouped = new Set(systems.map(QB.familyOf)).size > 1;
     const first = legend.firstChild;
     const add = (el) => { el.dataset.sys = ''; legend.insertBefore(el, first); return el; };
+    if (systems.length) {
+      const t = add(document.createElement('span'));
+      t.className = 'qx-legend-title';
+      t.textContent = 'Systems';
+    }
     let fam = null;
     for (const s of systems) {
       if (grouped && QB.familyOf(s) !== fam) {
@@ -774,6 +792,63 @@
     seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.users === u)));
     document.querySelectorAll('.qx-users-label').forEach((s) => { s.textContent = u === '1' ? '1 user' : `${u} users`; });
     document.querySelectorAll('.qx-inline-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.users === u)));
+  });
+  // the model legend: a chip per model, grouped under its architecture, that hides or shows it in every chart (the
+  // `hidem` param, kept in this browser between visits). Alt- or shift-click shows only that model or architecture,
+  // to compare one model across machines.
+  const mlegend = document.getElementById('model-legend');
+  const setHiddenModels = (h) => {
+    const v = [...h].join('|');
+    try { localStorage.setItem('qx-hide-models', v); } catch (e) { /* storage blocked: the filter lasts this visit */ }
+    dash.setParams({ hidem: v });
+  };
+  try { const v = localStorage.getItem('qx-hide-models'); if (v) dash.setParams({ hidem: v }); } catch (e) { /* no storage */ }
+  mlegend.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.classList.contains('qx-reset')) return setHiddenModels(new Set());
+    const models = QB.MODELS(), h = QB.modelsHidden();
+    const group = b.dataset.arch != null ? models.filter((m) => m.arch === b.dataset.arch).map((m) => m.id) : [b.dataset.model];
+    if (e.altKey || e.shiftKey) return setHiddenModels(new Set(models.map((m) => m.id).filter((m) => !group.includes(m))));
+    const show = group.every((m) => h.has(m));      // an architecture shows when all of it is hidden, otherwise hides
+    for (const m of group) show ? h.delete(m) : h.add(m);
+    setHiddenModels(h);
+  });
+  dash.onData(() => {
+    const models = QB.MODELS(), h = QB.modelsHidden();
+    mlegend.replaceChildren();
+    if (!models.length) return;
+    const el = (tag, cls) => { const x = document.createElement(tag); if (cls) x.className = cls; mlegend.appendChild(x); return x; };
+    el('span', 'qx-legend-title').textContent = 'Models';
+    for (const [arch, ms] of d3.groups(models, (m) => m.arch)) {
+      if (arch !== models[0].arch) el('span', 'qx-break');
+      const ab = el('button', 'qx-fam');
+      ab.type = 'button';
+      ab.dataset.arch = arch;
+      ab.append(archIcon(arch), arch);
+      ab.setAttribute('aria-pressed', String(!ms.every((m) => h.has(m.id))));
+      ab.title = `Show or hide every ${arch} model. Alt- or shift-click to show only ${arch} models.`;
+      el('span', 'qx-break');
+      for (const m of ms) {
+        const b = el('button');
+        b.type = 'button';
+        b.dataset.model = m.id;
+        b.setAttribute('aria-pressed', String(!h.has(m.id)));
+        b.title = `${m.id}: click to hide or show. Alt- or shift-click to show only this model.`;
+        b.append(archIcon(arch), m.id);
+      }
+    }
+    const shown = models.filter((m) => !h.has(m.id)).length;
+    const hint = el('span', 'qx-legend-hint');
+    hint.textContent = (shown < models.length ? `${models.length - shown} of ${models.length} hidden.`
+      : 'Click a model or architecture to hide it from every chart; alt- or shift-click to show only that one.') + ' ';
+    if (shown < models.length) {
+      const r = document.createElement('button');
+      r.type = 'button';
+      r.className = 'qx-reset';
+      r.textContent = 'Show all';
+      hint.appendChild(r);
+    }
   });
   // in a card's text, "with 16 users" is buttons that set the same users filter as the bar above: "with [1|16|32] users"
   const userCounts = [...seg.querySelectorAll('button[data-users]')].map((b) => b.dataset.users);
@@ -1101,7 +1176,8 @@
   const stip = QB.tip(sc);
   dash.onData(() => {
     if (ready(bars)) {
-      const aa = aaRows().sort((a, b) => b.aa - a.aa);
+      const hm = QB.modelsHidden();
+      const aa = aaRows().filter((a) => !hm.has(a.model)).sort((a, b) => b.aa - a.aa);
       const res = QB.rows();
       const info = (m) => res.find((r) => r.model === m);
       const W = bars.clientWidth, barH = 18, gap = 12, top = 4, bottom = 40, right = 70;
@@ -1251,7 +1327,8 @@
     const all = QB.rows();
     if (all) {
       const models = [...new Set(all.filter((r) => r.workload === 'users').map((r) => r.model))].sort();
-      if (sel.options.length !== models.length) sel.replaceChildren(...models.map((m) => new Option(m, m)));
+      // rebuilt when the model filter changes the list, not only its length
+      if ([...sel.options].map((o) => o.value).join('|') !== models.join('|')) sel.replaceChildren(...models.map((m) => new Option(m, m)));
       sel.value = dash.params().model ?? 'gpt-oss-120b';
       if (!sel.value && models.length) sel.value = models[0];
     }
