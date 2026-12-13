@@ -128,6 +128,17 @@ machines:
     models_from: mac                  # use the `mac` entries under each model's per_machine
     remote_dir: ~/bench
     port: 8080
+  mac-studio-m5-max-128gb:
+    label: Mac Studio (M5 Max, 128 GB)
+    price_usd: 5399                   # Apple US MSRP checked 2026-12-09: $5,099 base 512 GB + $300 1 TB SSD for the full suite
+    kind: system
+    family: Apple
+    hardware: "Apple Mac Studio (M5 Max, 18-core CPU, 40-core GPU, 128 GB unified memory, 1 TB SSD)"
+    launcher: mlx
+    client: builtin
+    models_from: mac
+    remote_dir: ~/bench
+    port: 8080
   strix-halo:                         # AMD Ryzen AI Max+ 395; copy this entry for your machine (see issue #2). Untested
     label: Ryzen AI Max+ 395
     family: AMD
