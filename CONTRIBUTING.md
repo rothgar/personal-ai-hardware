@@ -7,11 +7,13 @@ single Tenstorrent card and an AMD GPU; any machine that can serve an OpenAI-com
 
 - [uv](https://docs.astral.sh/uv/) and a clone of this repo.
 - Enough memory for the models you want to test (the table below for Macs).
-- Optional but valuable: a **Shelly Gen2 or newer smart plug** between the machine and the wall, such as the
+- Optional but valuable: a **Shelly smart plug** between the machine and the wall, such as the
   [Plug US Gen4](https://us.shelly.com/products/shelly-plug-us-gen4-white) (US, 15 A) or the
-  [Plug S MTR Gen3](https://www.shelly.com/blogs/documentation/shelly-plug-s-mtr-gen3) (EU). `tools/powerlog.py` reads it
-  once a second over its local [Gen2 API](https://shelly-api-docs.shelly.cloud/gen2/); keep it on the same network.
-  With one, the page shows your tokens per joule and running cost; without one, you can still send speed results. macOS `powermetrics` measures the chip, not the wall, so it isn't used.
+  [Plug S MTR Gen3](https://www.shelly.com/blogs/documentation/shelly-plug-s-mtr-gen3) (EU) over the local
+  [Gen2 API](https://shelly-api-docs.shelly.cloud/gen2/), or a Gen1 plug such as `SHPLG-S` over `/meter/0`. `bench.py`
+  reads it once a second during benchmarks, and `tools/powerlog.py` can log idle draw continuously on the same local
+  network. With one, the page shows your tokens per joule and running cost. Without one, you can still send speed
+  results. macOS `powermetrics` measures the chip, not the wall, so it isn't used.
 
 ## How much memory each model needs on a Mac
 

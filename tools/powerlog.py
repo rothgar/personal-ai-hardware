@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -26,11 +27,25 @@ def plugs() -> list[str]:
     return sorted(set(found))
 
 
+GEN1: set[str] = set()
+
+
 def sample(plug: str) -> str | None:
     try:
-        with urllib.request.urlopen(f"http://{plug}/rpc/Switch.GetStatus?id=0", timeout=2) as r:
+        if plug not in GEN1:
+            try:
+                with urllib.request.urlopen(f"http://{plug}/rpc/Switch.GetStatus?id=0", timeout=2) as r:
+                    d = json.load(r)
+                return f"{time.time():.1f},{d['apower']},{d['voltage']},{d['current']},{d['aenergy']['total']}\n"
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                GEN1.add(plug)
+        with urllib.request.urlopen(f"http://{plug}/meter/0", timeout=2) as r:
             d = json.load(r)
-        return f"{time.time():.1f},{d['apower']},{d['voltage']},{d['current']},{d['aenergy']['total']}\n"
+        if d.get("is_valid") is False:
+            return None
+        return f"{time.time():.1f},{d['power']},,,{round(d['total'] / 60, 2)}\n"
     except Exception as e:
         print(f"{time.strftime('%H:%M:%S')} {plug}: {e}", file=sys.stderr, flush=True)
         return None

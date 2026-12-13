@@ -344,9 +344,10 @@
           <ul>
             <li><b>The machine</b>, on wall power, with nothing else heavy running. Linux with Docker for NVIDIA and AMD
               GPUs; macOS for Apple silicon.</li>
-            <li><b>A Shelly Gen2 or newer smart plug</b> between the machine and the wall, such as the
+            <li><b>A Shelly smart plug</b> between the machine and the wall, such as the
               <a href="https://us.shelly.com/products/shelly-plug-us-gen4-white">Plug US Gen4</a> (US, 15 A) or the
-              <a href="https://www.shelly.com/blogs/documentation/shelly-plug-s-mtr-gen3">Plug S MTR Gen3</a> (EU). The
+              <a href="https://www.shelly.com/blogs/documentation/shelly-plug-s-mtr-gen3">Plug S MTR Gen3</a> (EU)
+              over Gen2+ RPC, or a Gen1 plug such as <code>SHPLG-S</code> over <code>/meter/0</code>. The
               harness reads it once a second over the local network. Optional, but without it there's no tokens per joule
               or running cost.</li>
             <li><a href="https://docs.astral.sh/uv/">uv</a> and a clone of
@@ -815,7 +816,10 @@
     const labels = svg.append('g');
     const lab = labels.selectAll('g').data(groups).join('g');
     lab.append('text').attr('class', 'qx-strong').attr('y', -2).text((d) => d[0]);
-    lab.append('text').attr('y', 17).text((d) => `${d[1][0].arch} · ${d[1][0].weights} · ${QB.size(d[1][0])}`);
+    lab.append('text').attr('y', 17).text((d) => {
+      const ws = new Set(d[1].map((r) => r.weights || ''));
+      return ws.size === 1 && !ws.has('') ? `${d[1][0].arch} · ${[...ws][0]} · ${QB.size(d[1][0])}` : `${d[1][0].arch} · ${QB.size(d[1][0])}`;
+    });
     const left = Math.min(W * 0.45, d3.max(lab.nodes(), (n) => n.getBBox().width) + 14);
     const right = 12;
     lab.attr('transform', (_, i) => `translate(0,${top + i * rowH + rowH / 2})`);
@@ -849,6 +853,7 @@
         [QB.color(r.system), 'Tokens per joule', QB.fmtJ(r.tpj)],
         [null, 'Total output', `${QB.fmt1(r.total)} tok/s`],
         [null, 'Wall power', `${QB.fmt0(r.watts)} W`],
+        ...(r.weights ? [[null, 'Weights', r.weights]] : []),
         [null, 'Parameters', QB.size(r)],
       ]))
       .on('mouseleave', () => tip.hide());
