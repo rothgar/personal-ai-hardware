@@ -400,6 +400,114 @@ models:
       spark-pair: { serve: meta-llama/Llama-3.3-70B-Instruct, download_exclude: ['original/*'], args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
       mac: { serve: mlx-community/Llama-3.3-70B-Instruct-4bit, weights: MLX 4-bit, weights_gb: 39.7 }
 
+  # 4-bit builds on one Spark, to compare like for like with the Mac's MLX 4-bit builds. MLX 4-bit is int4 weights
+  # with 16-bit activations, so these are the same kind of checkpoint for vLLM (W4A16: AWQ/GPTQ int4, group size 32,
+  # Llama 128), not NVFP4, which also quantizes activations. Each charts on its model's row as "DGX Spark (4-bit)".
+  # gpt-oss and Nemotron need no entry here: their Spark builds are already MXFP4 and NVFP4. Llama 3.3 70B and
+  # Qwen3.5-122B fit one Spark at 4 bits (their BF16/FP8 builds need two). The published runs are spark-k8s (the Spark
+  # on Talos + Kubernetes, vLLM 26.09, the image the Ubuntu BF16 runs used); the spark entries serve the same on Ubuntu.
+  - id: qwen3.6-27b-4bit
+    same_as: qwen3.6-27b
+    build: 4-bit
+    hf_id: Qwen/Qwen3.6-27B
+    per_machine:
+      spark: { serve: cyankiwi/Qwen3.6-27B-AWQ-INT4, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+      spark-k8s: { serve: cyankiwi/Qwen3.6-27B-AWQ-INT4, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+
+  - id: qwen3-coder-30b-a3b-4bit
+    same_as: qwen3-coder-30b-a3b
+    build: 4-bit
+    hf_id: Qwen/Qwen3-Coder-30B-A3B-Instruct
+    per_machine:
+      spark: { serve: cyankiwi/Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+      spark-k8s: { serve: cyankiwi/Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+
+  - id: devstral-small-2-24b-4bit
+    same_as: devstral-small-2-24b
+    build: 4-bit
+    hf_id: mistralai/Devstral-Small-2-24B-Instruct-2512
+    per_machine:
+      # the repo also carries the weights again as consolidated.safetensors (Mistral's format), which vLLM doesn't load
+      spark: { serve: cyankiwi/Devstral-Small-2-24B-Instruct-2512-AWQ-4bit, weights: INT4 W4A16, download_exclude: ['consolidated*'], args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+      spark-k8s: { serve: cyankiwi/Devstral-Small-2-24B-Instruct-2512-AWQ-4bit, weights: INT4 W4A16, download_exclude: ['consolidated*'], args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+
+  - id: gemma-4-31b-4bit
+    same_as: gemma-4-31b
+    build: 4-bit
+    hf_id: google/gemma-4-31B-it
+    per_machine:
+      spark: { serve: cyankiwi/gemma-4-31B-it-AWQ-4bit, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+      spark-k8s: { serve: cyankiwi/gemma-4-31B-it-AWQ-4bit, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+
+  - id: muse-glimmer-30b-4bit
+    same_as: muse-glimmer-30b
+    build: 4-bit
+    hf_id: meta-models/Muse-Glimmer-30B
+    per_machine:
+      spark: { serve: cyankiwi/Muse-Glimmer-30B-AWQ-INT4, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+      spark-k8s: { serve: cyankiwi/Muse-Glimmer-30B-AWQ-INT4, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+
+  - id: ornith-1.5-35b-a3b-4bit
+    same_as: ornith-1.5-35b-a3b
+    build: 4-bit
+    hf_id: ornith-ai/Ornith-1.5-35B-A3B
+    per_machine:
+      spark: { serve: cyankiwi/Ornith-1.5-35B-A3B-AWQ-INT4, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+      spark-k8s: { serve: cyankiwi/Ornith-1.5-35B-A3B-AWQ-INT4, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+
+  - id: qwen3.6-35b-a3b-4bit
+    same_as: qwen3.6-35b-a3b
+    build: 4-bit
+    hf_id: Qwen/Qwen3.6-35B-A3B
+    per_machine:
+      spark: { serve: cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+      spark-k8s: { serve: cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+
+  - id: llama-3.3-70b-4bit
+    same_as: llama-3.3-70b
+    build: 4-bit
+    hf_id: meta-llama/Llama-3.3-70B-Instruct
+    per_machine:
+      spark: { serve: RedHatAI/Llama-3.3-70B-Instruct-quantized.w4a16, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+      spark-k8s: { serve: RedHatAI/Llama-3.3-70B-Instruct-quantized.w4a16, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80'] }
+
+  - id: qwen3.5-122b-a10b-4bit          # 80 GB of weights: the tightest fit, about 20 GB left for KV cache at 0.80
+    same_as: qwen3.5-122b-a10b
+    build: 4-bit
+    hf_id: Qwen/Qwen3.5-122B-A10B
+    per_machine:
+      spark: { serve: cyankiwi/Qwen3.5-122B-A10B-AWQ-4bit, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80', --limit-mm-per-prompt, '{"image": 0, "video": 0}'] }
+      spark-k8s: { serve: cyankiwi/Qwen3.5-122B-A10B-AWQ-4bit, weights: INT4 W4A16, args: [--max-model-len, '40960', --gpu-memory-utilization, '0.80', --limit-mm-per-prompt, '{"image": 0, "video": 0}'] }
+
+  # Qwen4-35B-A3B: 35B MoE with 3B active, plus a 20B n-gram embedding and a 2B MTP head (57B stored, 114 GB in BF16).
+  # Only vLLM main serves Qwen4MoeForConditionalGeneration (not v0.35.0 or NVIDIA's 26.09), so the Spark runs a pinned
+  # vllm/vllm-openai nightly, in FP8 since BF16 doesn't fit one Spark. Its tokenizer is remote code (tiktoken), for
+  # the server and the client. The Mac build needs mlx-lm with ml-explore/mlx-lm#2141 (unreleased as of 2026-12-13);
+  # the QuietBox 2 build (tt-lab, moconnor/qwen4-35b-a3b-qb2-regen) needs tt-kmd >= 2.11.
+  - id: qwen4-35b-a3b
+    hf_id: Qwen/Qwen4-35B-A3B
+    arch: Hybrid MoE
+    params_b: { total: 35, active: 3 }
+    weights: BF16
+    client_args: [--trust-remote-code]
+    per_machine:
+      spark:
+        serve: Qwen/Qwen4-35B-A3B-FP8
+        weights: FP8
+        build: vLLM nightly
+        image: vllm/vllm-openai@sha256:c38edd8c81d7d71c513d5e1e9e13c7f7ef470a38ca50d6a02a123189e7514cca   # nightly, arm64, 2026-12-13
+        args: [--revision, 96ea0a8503cae69ab63ba4710bce595e50d2998e, --trust-remote-code, --max-model-len, '40960', --gpu-memory-utilization, '0.80', --limit-mm-per-prompt, '{"image": 0, "video": 0}']
+        max_concurrency: null
+      spark-k8s:
+        serve: Qwen/Qwen4-35B-A3B-FP8
+        weights: FP8
+        build: vLLM nightly
+        args: [--revision, 96ea0a8503cae69ab63ba4710bce595e50d2998e, --trust-remote-code, --max-model-len, '40960', --gpu-memory-utilization, '0.80', --limit-mm-per-prompt, '{"image": 0, "video": 0}']
+        max_concurrency: null
+      # BFP4 routed experts, BFP8 everything else; tt-lab serves with MTP speculative decoding by default
+      qb2-k8s: { serve: moconnor/qwen4-35b-a3b-qb2-regen, source: community, build: "tt-lab, MTP speculative, Talos", weights: BFP4/BFP8 }
+      mac: { serve: mlx-community/Qwen4-35B-A3B-4bit-text, weights: MLX 4-bit, weights_gb: 31.3 }
+
   # DeepSeek-V4.1-Flash (552B MoE) runs on qb2 from bfp4 experts paged from NVMe, one sequence at a time
   # (rothgar/deepseek-v4.1-flash-p300x2). Its decode cost grows with the served context, so the long-prompt test
   # uses a separate entry with the 32K profile.
