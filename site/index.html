@@ -170,17 +170,18 @@
       </p>
     </div>
     <div class="qx-picks">
-      <p class="qx-lede qx-verdict" style="--c: #2f8a12">
+      <p class="qx-lede qx-verdict" style="--c: #2f6fdf">
         <span class="qx-pick-who">For one person</span>
-        <strong>Buy a DGX Spark and run Qwen3.6 35B A3B.</strong>
-        <span data-source="verdict" data-field="one_first_cap">The most efficient</span> of the smarter models we tested,
-        on about <b class="dash-skeleton" data-source="verdict" data-field="one_w">—</b> watts.
+        <strong>Buy a Mac Studio and run Qwen3.6 35B A3B.</strong>
+        <span data-source="verdict" data-field="one_first_cap">The most efficient</span> of the smarter models we tested:
+        <b class="dash-skeleton" data-source="verdict" data-field="one_tps">—</b> tokens a second as a 4-bit build, on
+        about <b class="dash-skeleton" data-source="verdict" data-field="one_w">—</b> watts.
       </p>
       <p class="qx-lede qx-verdict" style="--c: #7447d6">
         <span class="qx-pick-who">For a team of coding agents with long prompts</span>
-        <strong>Buy a QuietBox 2 and run Qwen3.8 27B.</strong>
-        Each agent gets <b class="dash-skeleton" data-source="verdict" data-field="ag_tps">—</b> tokens a second and the
-        quickest first token of any build.
+        <strong>Buy a QuietBox 2 and run Qwen4 35B A3B.</strong>
+        Each agent gets <b class="dash-skeleton" data-source="verdict" data-field="ag_tps">—</b> tokens a second and
+        <span data-source="verdict" data-field="ag_first_tok">the quickest first token</span> of any build.
       </p>
     </div>
     <p class="qx-links">
@@ -607,16 +608,17 @@
   // The opening verdict: two named picks, every number read from the results so it stays true as runs change.
   dash.calc('verdict', {
     title: 'Opening verdict',
-    description: 'One user: DGX Spark + qwen3.6-35b-a3b in the power test, and how it ranks for efficiency among models scoring >= 15 on the AA index. Agents: QuietBox 2 DFlash2 + qwen3.8-27b in agent-turn (8K prompts) with 4 users, against every other build at that load. Ignores the legend filter.',
+    description: 'One user: Mac Studio + qwen3.6-35b-a3b (4-bit MLX) in the power test, and how it ranks for efficiency among models scoring >= 15 on the AA index. Agents: QuietBox 2 tt-lab + qwen4-35b-a3b in agent-turn (8K prompts) with 4 users, against every other build at that load. Ignores the legend filter.',
     inputs: ['results', 'aa_index'],
     fn: (results, aa) => {
       const score = Object.fromEntries(aa.map((a) => [a.model, +a.aa_index]));
-      const one = results.find((r) => r.workload === 'power' && r.users === '1' && r.system === 'DGX Spark' && r.model === 'qwen3.6-35b-a3b');
+      const ONE = 'Mac Studio (M5 Max, 128 GB)';
+      const one = results.find((r) => r.workload === 'power' && r.users === '1' && r.system === ONE && r.model === 'qwen3.6-35b-a3b');
       const capable = results.filter((r) => r.workload === 'power' && r.users === '1' && r.tok_per_j !== '' && score[r.model] >= 15)
         .sort((a, b) => b.tok_per_j - a.tok_per_j);
-      const AG = 'QuietBox 2 (DFlash2 speculative, Talos)';
+      const AG = 'QuietBox 2 (tt-lab, MTP speculative, Talos)';
       const at4 = results.filter((r) => r.workload === 'agent-turn' && r.users === '4' && r.ttft_ms !== '');
-      const ag = at4.find((r) => r.system === AG && r.model === 'qwen3.8-27b');
+      const ag = at4.find((r) => r.system === AG && r.model === 'qwen4-35b-a3b');
       const others = at4.filter((r) => r !== ag).sort((a, b) => a.ttft_ms - b.ttft_ms);
       const most = d3.max(at4, (r) => +r.total_tok_s);
       return [{
@@ -630,6 +632,7 @@
         ag_ttft: ag ? (ag.ttft_ms / 1000).toFixed(1) : null,
         ag_total: ag ? Math.round(ag.total_tok_s) : null,
         ag_first: ag && others.length && +ag.ttft_ms <= +others[0].ttft_ms ? 'sooner than any other build here' : 'among the soonest of any build here',
+        ag_first_tok: ag && others.length && +ag.ttft_ms <= +others[0].ttft_ms ? 'the quickest first token' : 'one of the quickest first tokens',
         ag_more: ag && at4.length > 1 ? (ag.total_tok_s / d3.max(at4.filter((r) => r !== ag), (r) => +r.total_tok_s)).toFixed(1) : null,
         ag_total_best: ag && +ag.total_tok_s === most ? 'the next best build' : 'the best build',
         ag_w: ag?.wall_w ? Math.round(ag.wall_w / 10) * 10 : null,
