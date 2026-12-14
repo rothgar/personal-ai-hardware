@@ -69,6 +69,22 @@ DGX Spark,6950,system,NVIDIA,devstral-small-2-24b,Dense,BF16,24,24,agent-64k,655
 DGX Spark,6950,system,NVIDIA,devstral-small-2-24b,Dense,BF16,24,24,agent-128k,130816,256,1,5.07,4.92,1708.8,51993.3,0.0192,131.6,0.037
 DGX Spark,6950,system,NVIDIA,devstral-small-2-24b,Dense,BF16,24,24,ctx-128k,130816,256,1,5.07,1.51,119734.3,169985.4,0.0059,176.6,0.009
 DGX Spark,6950,system,NVIDIA,devstral-small-2-24b,Dense,BF16,24,24,agent-128k,130816,256,4,3.1,11.75,4674.7,87017.7,0.0459,146.1,0.08
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,chat,128,256,1,16.81,16.73,126.5,15297.2,0.0654,120.5,0.139
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,chat,128,256,4,16.96,66.07,454.4,15492.0,0.2581,127.4,0.519
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,users,1024,256,1,16.59,15.74,900.2,16268.8,0.0615,129.4,0.122
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,users,1024,256,2,16.44,30.29,1380.6,16895.0,0.1183,128.9,0.235
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,users,1024,256,4,15.31,53.51,2453.0,19106.5,0.209,134.5,0.398
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,users,1024,256,8,13.28,87.21,4238.6,23443.0,0.3407,145.8,0.598
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,users,1024,256,16,9.84,126.94,6277.4,32186.3,0.4959,157.6,0.805
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,users,1024,256,32,6.2,162.27,9198.5,50308.1,0.6339,168.8,0.961
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,power,1024,512,1,16.56,16.12,902.3,31764.7,0.0315,130.8,0.123
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,power,1024,512,16,11.53,159.38,6938.8,51267.2,0.3113,150.8,1.057
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,power,1024,512,32,8.16,222.3,10793.4,73414.7,0.4342,160.8,1.382
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,codegen,1024,1024,1,16.52,16.3,899.6,62834.0,0.0159,130.7,0.125
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,codegen,1024,1024,4,15.75,60.81,2376.8,67336.8,0.0594,132.7,0.458
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,agent-turn,8192,512,1,15.36,12.61,7341.8,40618.1,0.0246,138.2,0.091
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,agent-turn,8192,512,4,9.0,29.37,12829.2,69633.2,0.0574,152.6,0.192
+DGX Spark (4-bit),6950,system,NVIDIA,devstral-small-2-24b,Dense,INT4 W4A16,24,24,agent-long,32768,256,1,12.29,4.78,32822.4,53569.3,0.0187,164.7,0.029
 "Mac Studio (M5 Max, 128 GB)",5399,system,Apple,gemma-4-31b,Dense,MLX 4-bit,31.3,31.3,chat,128,256,1,26.85,26.31,235.8,9731.6,0.1028,122.8,0.214
 QuietBox 2,9999,system,Tenstorrent,gemma-4-31b,Dense,BF16,31.3,31.3,chat,128,256,1,40.27,39.99,69.3,6402.2,0.1562,,
 DGX Spark,6950,system,NVIDIA,gemma-4-31b,Dense,BF16,31.3,31.3,chat,128,256,1,3.72,3.71,430.8,69064.0,0.0145,129.0,0.029
@@ -141,6 +157,22 @@ DGX Spark,6950,system,NVIDIA,gemma-4-31b,Dense,BF16,31.3,31.3,agent-128k,130816,
 DGX Spark,6950,system,NVIDIA,gemma-4-31b,Dense,BF16,31.3,31.3,ctx-128k,130816,256,1,3.14,0.53,403749.5,484834.7,0.0021,181.9,0.003
 QuietBox 2,9999,system,Tenstorrent,gemma-4-31b,Dense,BF16,31.3,31.3,agent-128k,130816,256,4,33.61,6.15,127630.2,135217.6,0.024,1117.5,0.006
 DGX Spark,6950,system,NVIDIA,gemma-4-31b,Dense,BF16,31.3,31.3,agent-128k,130816,256,4,2.76,9.33,16997.9,109514.9,0.0365,141.0,0.066
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,chat,128,256,1,11.31,11.27,170.9,22711.5,0.044,121.1,0.093
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,chat,128,256,4,11.17,43.74,569.5,23405.2,0.1709,125.9,0.347
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,users,1024,256,1,10.74,10.26,1208.3,24961.1,0.0401,,
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,users,1024,256,2,10.47,19.54,1841.5,26192.8,0.0763,132.5,0.147
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,users,1024,256,4,9.32,33.14,3509.7,30871.7,0.1294,139.8,0.237
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,users,1024,256,8,7.39,50.59,5903.0,40416.0,0.1976,144.2,0.351
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,users,1024,256,16,5.02,68.85,8536.0,59372.1,0.2689,151.0,0.456
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,users,1024,256,32,2.09,60.39,13056.7,135319.0,0.2359,132.7,0.455
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,power,1024,512,1,10.7,10.46,1210.2,48959.9,0.0204,125.8,0.083
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,power,1024,512,16,5.47,79.38,9606.7,103016.4,0.155,138.7,0.572
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,power,1024,512,32,2.25,67.36,15250.2,242736.7,0.1316,119.5,0.564
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,codegen,1024,1024,1,10.74,10.61,1210.4,96482.5,0.0104,127.4,0.083
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,codegen,1024,1024,4,9.59,37.17,3496.3,110162.4,0.0363,128.7,0.289
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,agent-turn,8192,512,1,10.34,8.5,10784.6,60206.9,0.0166,136.7,0.062
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,agent-turn,8192,512,4,6.37,20.41,19960.7,100225.6,0.0399,156.8,0.13
+DGX Spark (4-bit),6950,system,NVIDIA,gemma-4-31b,Dense,INT4 W4A16,31.3,31.3,agent-long,32768,256,1,9.21,3.03,56840.7,84520.8,0.0118,171.8,0.018
 Framework Desktop (Ryzen AI Max+ 395),3449,system,AMD,gpt-oss-120b,MoE,MXFP4,117,5.1,chat,128,256,1,9.71,9.62,346.9,26618.0,0.0376,,
 "Mac Studio (M5 Max, 128 GB)",5399,system,Apple,gpt-oss-120b,MoE,MXFP4 (MLX),117,5.1,chat,128,256,1,94.45,83.35,371.5,3071.4,0.3256,95.0,0.877
 QuietBox 2,9999,system,Tenstorrent,gpt-oss-120b,MoE,MXFP4,117,5.1,chat,128,256,1,65.52,61.87,245.0,4137.2,0.2417,,
@@ -461,6 +493,22 @@ QuietBox 2,9999,system,Tenstorrent,llama-3.3-70b,Dense,BF16,70.6,70.6,ctx-128k,1
 2x DGX Spark,13900,system,NVIDIA,llama-3.3-70b,Dense,BF16,70.6,70.6,ctx-128k,130816,256,1,2.53,0.63,305018.0,405739.2,0.0025,378.1,0.002
 QuietBox 2,9999,system,Tenstorrent,llama-3.3-70b,Dense,BF16,70.6,70.6,agent-128k,130816,256,4,2.13,5.18,48298.6,167935.2,0.0203,822.0,0.006
 2x DGX Spark,13900,system,NVIDIA,llama-3.3-70b,Dense,BF16,70.6,70.6,agent-128k,130816,256,4,1.8,6.69,11331.3,152840.4,0.0261,316.9,0.021
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,chat,128,256,1,6.43,6.41,313.8,39964.8,0.025,127.2,0.05
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,chat,128,256,4,6.29,24.55,1146.2,41699.6,0.0959,131.0,0.187
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,users,1024,256,1,6.37,6.01,2554.0,42578.5,0.0235,134.2,0.045
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,users,1024,256,2,6.16,11.18,4349.9,45768.6,0.0437,135.8,0.082
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,users,1024,256,4,5.72,19.68,7396.8,51942.8,0.0769,141.2,0.139
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,users,1024,256,8,4.95,31.97,12456.1,63958.4,0.1249,149.2,0.214
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,users,1024,256,16,3.72,46.98,18351.7,86968.5,0.1835,165.7,0.284
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,users,1024,256,32,2.34,60.13,26657.9,135785.3,0.2349,178.4,0.337
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,power,1024,512,1,6.36,6.18,2556.2,82895.4,0.0121,,
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,power,1024,512,16,4.43,60.18,20430.5,135779.9,0.1175,156.6,0.384
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,power,1024,512,32,3.18,84.75,31707.8,192584.2,0.1655,168.7,0.502
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,codegen,1024,1024,1,6.35,6.25,2552.9,163709.9,0.0061,132.7,0.047
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,codegen,1024,1024,4,5.92,22.74,7128.5,180063.9,0.0222,134.5,0.169
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,agent-turn,8192,512,1,6.0,4.82,21096.7,106278.0,0.0094,143.9,0.033
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,agent-turn,8192,512,4,3.39,10.88,37272.4,187909.2,0.0213,160.3,0.068
+DGX Spark (4-bit),6950,system,NVIDIA,llama-3.3-70b,Dense,INT4 W4A16,70.6,70.6,agent-long,32768,256,1,4.97,1.72,97875.4,149165.9,0.0067,174.3,0.01
 "Mac Studio (M5 Max, 128 GB)",5399,system,Apple,muse-glimmer-30b,Dense,MLX 4-bit,29.8,29.8,chat,128,256,1,31.81,31.14,205.4,8221.5,0.1216,95.3,0.327
 QuietBox 2,9999,system,Tenstorrent,muse-glimmer-30b,Dense,BF16,29.8,29.8,chat,128,256,1,42.84,42.32,96.7,6048.4,0.1653,,
 DGX Spark,6950,system,NVIDIA,muse-glimmer-30b,Dense,BF16,29.8,29.8,chat,128,256,1,4.28,4.26,403.5,60050.0,0.0167,129.4,0.033
@@ -533,6 +581,22 @@ DGX Spark,6950,system,NVIDIA,muse-glimmer-30b,Dense,BF16,29.8,29.8,agent-128k,13
 DGX Spark,6950,system,NVIDIA,muse-glimmer-30b,Dense,BF16,29.8,29.8,ctx-128k,130816,256,1,4.14,1.43,117538.0,179077.8,0.0056,177.5,0.008
 QuietBox 2,9999,system,Tenstorrent,muse-glimmer-30b,Dense,BF16,29.8,29.8,agent-128k,130816,256,4,25.89,76.66,3504.4,13354.2,0.2995,840.0,0.091
 DGX Spark,6950,system,NVIDIA,muse-glimmer-30b,Dense,BF16,29.8,29.8,agent-128k,130816,256,4,3.87,14.59,4123.6,70067.2,0.057,128.9,0.113
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,chat,128,256,1,13.46,13.41,138.2,19086.7,0.0524,122.1,0.11
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,chat,128,256,4,13.21,51.78,469.5,19769.4,0.2023,,
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,users,1024,256,1,13.28,12.71,943.6,20143.9,0.0496,132.9,0.096
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,users,1024,256,2,12.76,23.89,1439.4,21418.7,0.0933,127.8,0.187
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,users,1024,256,4,12.1,43.27,2554.7,23625.3,0.169,139.4,0.31
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,users,1024,256,8,10.78,72.87,4393.0,28051.8,0.2847,149.3,0.488
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,users,1024,256,16,8.3,109.75,6507.1,37220.8,0.4287,167.2,0.656
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,users,1024,256,32,5.38,143.56,9488.3,56842.7,0.5608,185.3,0.775
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,power,1024,512,1,13.25,12.96,941.2,39505.5,0.0253,132.2,0.098
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,power,1024,512,16,9.55,135.11,6947.6,60462.5,0.2639,159.3,0.848
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,power,1024,512,32,6.65,185.06,11289.5,88175.2,0.3615,177.4,1.043
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,codegen,1024,1024,1,13.21,13.06,941.0,78383.3,0.0128,130.7,0.1
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,codegen,1024,1024,4,12.45,48.36,2477.9,84664.4,0.0472,134.7,0.359
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,agent-turn,8192,512,1,13.05,10.96,7560.2,46723.2,0.0214,142.5,0.077
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,agent-turn,8192,512,4,8.78,28.66,13160.6,71348.1,0.056,164.3,0.174
+DGX Spark (4-bit),6950,system,NVIDIA,muse-glimmer-30b,Dense,INT4 W4A16,29.8,29.8,agent-long,32768,256,1,12.88,4.99,31473.3,51274.3,0.0195,174.7,0.029
 "Mac Studio (M5 Max, 128 GB)",5399,system,Apple,nemotron-3.5-lightning-30b-a3b,Hybrid MoE,MLX 4-bit,30,3,chat,128,256,1,153.83,147.42,78.7,1736.4,0.5759,93.3,1.58
 QuietBox 2,9999,system,Tenstorrent,nemotron-3.5-lightning-30b-a3b,Hybrid MoE,NVFP4,30,3,chat,128,256,1,23.02,22.88,110.8,11187.0,0.0894,,
 DGX Spark,6950,system,NVIDIA,nemotron-3.5-lightning-30b-a3b,Hybrid MoE,NVFP4,30,3,chat,128,256,1,80.35,77.96,110.2,3283.7,0.3045,113.5,0.687
@@ -663,6 +727,22 @@ DGX Spark,6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,BF16,35,3,agent-64k,65536,25
 DGX Spark,6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,BF16,35,3,agent-128k,130816,256,1,23.05,19.96,1761.1,12822.4,0.078,123.9,0.161
 DGX Spark,6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,BF16,35,3,ctx-128k,130816,256,1,22.85,3.45,63023.2,74182.6,0.0135,168.7,0.02
 DGX Spark,6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,BF16,35,3,agent-128k,130816,256,4,13.36,44.09,4093.1,23179.7,0.1722,137.8,0.32
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,chat,128,256,1,39.7,39.2,106.9,6530.1,0.1531,109.7,0.357
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,chat,128,256,4,34.48,134.37,224.0,7618.8,0.5249,111.7,1.203
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,1,39.15,38.03,217.1,6730.7,0.1486,118.4,0.321
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,2,39.76,75.73,343.5,6756.9,0.2958,111.5,0.679
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,4,32.87,124.51,453.8,8210.9,0.4864,113.6,1.096
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,8,25.04,188.83,627.8,10812.4,0.7376,122.5,1.542
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,16,18.01,270.62,898.3,15053.4,1.0571,131.7,2.055
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,32,11.86,352.75,1505.0,23008.4,1.3779,138.9,2.54
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,power,1024,512,1,39.04,38.43,231.7,13321.7,0.0751,119.8,0.321
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,power,1024,512,16,17.97,276.06,1114.9,29543.8,0.5392,129.1,2.138
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,power,1024,512,32,13.06,396.37,1909.1,41021.9,0.7742,134.8,2.94
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,codegen,1024,1024,1,39.29,38.9,288.2,26325.7,0.038,116.7,0.333
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,codegen,1024,1024,4,33.2,130.93,458.0,31274.1,0.1279,118.9,1.101
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,agent-turn,8192,512,1,38.13,34.27,1539.7,14940.7,0.0669,125.5,0.273
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,agent-turn,8192,512,4,26.8,93.52,2759.5,21828.6,0.1827,136.8,0.684
+DGX Spark (4-bit),6950,system,NVIDIA,ornith-1.5-35b-a3b,MoE,INT4 W4A16,35,3,agent-long,32768,256,1,35.75,18.24,6904.3,14037.3,0.0712,148.3,0.123
 Tenstorrent n300,1449,card,Tenstorrent,qwen3-8b,Dense,BF16,8.2,8.2,chat,128,256,1,20.05,15.86,3419.8,16138.5,0.062,,
 Tenstorrent p150,1399,card,Tenstorrent,qwen3-8b,Dense,BF16,8.2,8.2,chat,128,256,1,16.68,16.68,66.1,15351.7,0.0651,,
 Quadro RTX 6000,6300,card,NVIDIA,qwen3-8b,Dense,FP16,8.2,8.2,chat,128,256,1,37.51,37.4,45.5,6844.3,0.1461,307.2,0.122
@@ -815,6 +895,22 @@ DGX Spark,6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,BF16,30.5,3.3,agent-64k,655
 DGX Spark,6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,BF16,30.5,3.3,agent-128k,130816,256,1,11.49,10.47,2244.8,24445.8,0.0409,128.3,0.082
 DGX Spark,6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,BF16,30.5,3.3,ctx-128k,130816,256,1,11.49,1.75,124492.7,146678.2,0.0068,184.7,0.009
 DGX Spark,6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,BF16,30.5,3.3,agent-128k,130816,256,4,5.67,20.25,5480.2,50486.3,0.0791,149.6,0.135
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,chat,128,256,1,85.14,83.89,56.3,3051.4,0.3277,109.5,0.766
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,chat,128,256,4,53.08,207.26,133.8,4937.5,0.8096,114.1,1.816
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,users,1024,256,1,82.52,78.64,164.8,3254.8,0.3072,117.2,0.671
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,users,1024,256,2,64.76,122.89,226.7,4164.3,0.48,106.6,1.153
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,users,1024,256,4,48.21,179.14,422.3,5711.5,0.6998,116.5,1.538
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,users,1024,256,8,40.14,292.8,630.8,6984.3,1.1438,134.3,2.18
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,users,1024,256,16,25.97,380.26,927.3,10744.6,1.4854,136.1,2.794
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,users,1024,256,32,17.21,502.27,1420.3,16240.0,1.962,152.5,3.294
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,power,1024,512,1,82.14,80.28,156.2,6377.4,0.1568,115.2,0.697
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,power,1024,512,16,30.3,456.7,1028.7,17895.3,0.892,131.8,3.465
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,power,1024,512,32,18.68,562.47,1651.8,29011.5,1.0986,143.8,3.911
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,codegen,1024,1024,1,81.51,80.52,166.1,12716.5,0.0786,114.5,0.703
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,codegen,1024,1024,4,48.05,188.55,427.7,21719.2,0.1841,122.2,1.543
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,agent-turn,8192,512,1,66.27,56.72,1315.4,9026.2,0.1108,125.8,0.451
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,agent-turn,8192,512,4,29.61,102.36,2720.3,19980.1,0.1999,142.4,0.719
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3-coder-30b-a3b,MoE,INT4 W4A16,30.5,3.3,agent-long,32768,256,1,40.94,16.22,9550.2,15779.3,0.0634,166.0,0.098
 QuietBox 2,9999,system,Tenstorrent,qwen3-coder-next,Hybrid MoE,BF16,80,3,chat,128,256,1,174.92,156.54,177.2,1635.0,0.6115,,
 DGX Spark,6950,system,NVIDIA,qwen3-coder-next,Hybrid MoE,FP8,80,3,chat,128,256,1,49.57,48.51,132.6,5277.0,0.1895,107.5,0.451
 QuietBox 2,9999,system,Tenstorrent,qwen3-coder-next,Hybrid MoE,BF16,80,3,chat,128,256,4,104.79,299.75,982.5,3415.9,1.1709,,
@@ -925,6 +1021,22 @@ QuietBox 2,9999,system,Tenstorrent,qwen3.5-122b-a10b,Hybrid MoE,FP8 on Spark,125
 2x DGX Spark,13900,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,FP8 on Spark,125,10,agent-128k,130816,256,1,27.2,21.02,2802.7,12176.5,0.0821,290.4,0.072
 2x DGX Spark,13900,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,FP8 on Spark,125,10,ctx-128k,130816,256,1,27.03,2.94,77646.1,87080.2,0.0115,356.7,0.008
 2x DGX Spark,13900,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,FP8 on Spark,125,10,agent-128k,130816,256,4,12.02,36.62,6688.8,27903.7,0.143,326.8,0.112
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,chat,128,256,1,14.96,14.83,214.3,17265.1,0.0579,119.1,0.124
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,chat,128,256,4,12.46,48.9,478.9,20937.4,0.191,120.6,0.405
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,users,1024,256,1,14.86,14.45,552.3,17716.1,0.0564,123.3,0.117
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,users,1024,256,2,15.11,28.75,920.2,17797.2,0.1123,125.5,0.229
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,users,1024,256,4,11.59,43.57,1468.4,23470.3,0.1702,126.0,0.346
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,users,1024,256,8,8.84,65.47,2375.5,31224.6,0.2558,131.6,0.498
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,users,1024,256,16,6.27,92.6,3457.4,44113.4,0.3617,136.2,0.68
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,users,1024,256,32,4.09,120.75,5124.0,67524.4,0.4717,140.2,0.861
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,power,1024,512,1,14.85,14.65,549.3,34956.1,0.0286,123.8,0.118
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,power,1024,512,16,6.08,92.88,3889.8,88003.1,0.1814,130.7,0.711
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,power,1024,512,32,4.51,136.6,6072.9,119477.3,0.2668,134.2,1.018
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,codegen,1024,1024,1,14.84,14.73,604.8,69523.6,0.0144,124.9,0.118
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,codegen,1024,1024,4,12.07,47.54,1404.8,86127.8,0.0464,,
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,agent-turn,8192,512,1,14.69,13.16,4118.2,38912.0,0.0257,129.6,0.102
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,agent-turn,8192,512,4,10.09,34.59,8421.0,59080.3,0.0676,141.0,0.245
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.5-122b-a10b,Hybrid MoE,INT4 W4A16,125,10,agent-long,32768,256,1,14.07,6.91,18935.6,37054.6,0.027,156.3,0.044
 "Mac Studio (M5 Max, 128 GB)",5399,system,Apple,qwen3.6-27b,Dense,MLX 4-bit,27.8,27.8,chat,128,256,1,31.66,30.99,204.5,8259.6,0.1211,87.3,0.355
 QuietBox 2,9999,system,Tenstorrent,qwen3.6-27b,Dense,BF16,27.8,27.8,chat,128,256,1,23.98,23.39,309.6,10944.1,0.0914,,
 DGX Spark,6950,system,NVIDIA,qwen3.6-27b,Dense,BF16,27.8,27.8,chat,128,256,1,4.43,4.41,393.9,58017.9,0.0172,127.4,0.035
@@ -997,6 +1109,22 @@ DGX Spark,6950,system,NVIDIA,qwen3.6-27b,Dense,BF16,27.8,27.8,agent-128k,130816,
 DGX Spark,6950,system,NVIDIA,qwen3.6-27b,Dense,BF16,27.8,27.8,ctx-128k,130816,256,1,3.8,1.18,149016.9,216071.1,0.0046,,
 QuietBox 2,9999,system,Tenstorrent,qwen3.6-27b,Dense,BF16,27.8,27.8,agent-128k,130816,256,4,3.92,6.08,103405.6,168501.0,0.0237,1155.8,0.005
 DGX Spark,6950,system,NVIDIA,qwen3.6-27b,Dense,BF16,27.8,27.8,agent-128k,130816,256,4,3.18,11.64,7469.5,87764.6,0.0455,137.9,0.084
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,chat,128,256,1,13.29,13.22,167.5,19361.7,0.0516,120.2,0.11
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,chat,128,256,4,12.89,50.4,525.5,20311.3,0.1969,125.0,0.403
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,users,1024,256,1,13.19,12.52,1107.5,20443.6,0.0489,127.4,0.098
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,users,1024,256,2,13.24,24.05,2013.7,21280.0,0.0939,136.0,0.177
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,users,1024,256,4,12.57,42.34,3871.4,24160.5,0.1654,138.3,0.306
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,users,1024,256,8,10.54,68.87,5477.3,29671.5,0.269,148.5,0.464
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,users,1024,256,16,7.56,98.96,7506.1,41252.8,0.3866,159.8,0.619
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,users,1024,256,32,4.61,123.24,10838.0,66151.1,0.4814,169.8,0.726
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,power,1024,512,1,13.18,12.84,1115.8,39884.0,0.0251,129.0,0.1
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,power,1024,512,16,8.77,122.45,8408.0,66698.0,0.2392,150.9,0.811
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,power,1024,512,32,5.91,163.66,13088.0,99623.4,0.3197,160.2,1.022
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,codegen,1024,1024,1,13.17,13.0,1118.8,78790.3,0.0127,125.9,0.103
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,codegen,1024,1024,4,12.65,48.34,3873.6,84719.8,0.0472,131.0,0.369
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,agent-turn,8192,512,1,12.87,10.61,8573.0,48273.7,0.0207,138.2,0.077
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,agent-turn,8192,512,4,8.26,26.54,15155.4,77007.6,0.0518,158.0,0.168
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-27b,Dense,INT4 W4A16,27.8,27.8,agent-long,32768,256,1,11.89,4.46,35963.3,57413.2,0.0174,170.7,0.026
 "Mac Studio (M5 Max, 128 GB)",5399,system,Apple,qwen3.6-35b-a3b,MoE,MLX 4-bit,35,3,chat,128,256,1,126.47,120.17,113.9,2130.2,0.4694,81.9,1.467
 Tenstorrent p150,1399,card,Tenstorrent,qwen3.6-35b-a3b,MoE,BF16,35,3,chat,128,256,1,38.06,36.66,283.5,6983.3,0.1432,,
 QuietBox 2,9999,system,Tenstorrent,qwen3.6-35b-a3b,MoE,BF16,35,3,chat,128,256,1,38.38,36.97,279.7,6923.7,0.1444,,
@@ -1061,6 +1189,22 @@ QuietBox 2,9999,system,Tenstorrent,qwen3.6-35b-a3b,MoE,BF16,35,3,ctx-128k,130816
 DGX Spark,6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,BF16,35,3,agent-128k,130816,256,1,23.25,20.14,1744.5,12710.0,0.0787,127.7,0.158
 DGX Spark,6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,BF16,35,3,ctx-128k,130816,256,1,23.21,3.53,61507.0,72492.1,0.0138,169.3,0.021
 DGX Spark,6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,BF16,35,3,agent-128k,130816,256,4,12.95,43.21,3961.4,23651.2,0.1688,140.0,0.309
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,chat,128,256,1,39.97,39.5,101.6,6481.3,0.1543,108.1,0.365
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,chat,128,256,4,34.41,133.9,234.4,7645.6,0.523,109.0,1.228
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,1,39.38,38.24,218.2,6693.3,0.1494,117.4,0.326
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,2,40.19,76.92,306.4,6651.8,0.3005,114.3,0.673
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,4,32.91,124.57,458.1,8207.1,0.4866,112.4,1.108
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,8,24.29,183.77,614.4,11111.1,0.7179,123.2,1.492
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,16,17.47,262.9,894.8,15494.1,1.0269,127.5,2.062
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,users,1024,256,32,11.45,341.75,1480.0,23747.9,1.3349,135.5,2.522
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,power,1024,512,1,39.46,38.88,218.6,13169.6,0.0759,119.1,0.326
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,power,1024,512,16,17.71,272.29,1106.2,29955.5,0.5318,127.1,2.142
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,power,1024,512,32,12.26,372.79,1918.3,43612.0,0.7281,130.0,2.868
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,codegen,1024,1024,1,39.44,39.05,281.1,26219.9,0.0381,117.9,0.331
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,codegen,1024,1024,4,33.34,131.5,456.5,31137.8,0.1284,119.9,1.097
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,agent-turn,8192,512,1,38.34,34.49,1515.8,14843.8,0.0674,127.8,0.27
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,agent-turn,8192,512,4,26.29,92.11,2729.1,22162.6,0.1799,135.5,0.68
+DGX Spark (4-bit),6950,system,NVIDIA,qwen3.6-35b-a3b,MoE,INT4 W4A16,35,3,agent-long,32768,256,1,35.44,18.16,6902.7,14097.6,0.0709,146.7,0.124
 QuietBox 2 (4-chip build),9999,system,Tenstorrent,qwen3.6-35b-a3b,MoE,BF16,35,3,chat,128,256,1,76.0,72.52,174.4,3529.5,0.2833,,
 QuietBox 2 (4-chip build),9999,system,Tenstorrent,qwen3.6-35b-a3b,MoE,BF16,35,3,chat,128,256,4,35.23,129.99,639.2,7877.2,0.5078,,
 QuietBox 2 (4-chip build),9999,system,Tenstorrent,qwen3.6-35b-a3b,MoE,BF16,35,3,users,1024,256,1,91.71,83.51,284.9,3065.3,0.3262,,
@@ -1149,3 +1293,31 @@ DGX Spark (Talos),6950,system,NVIDIA,qwen3.8-27b,Dense,BF16,27.8,27.8,agent-long
 "DGX Spark (MTP speculative, Talos)",6950,system,NVIDIA,qwen3.8-27b,Dense,BF16,27.8,27.8,agent-turn,8192,512,1,10.6,9.32,6735.0,54956.4,0.0182,128.6,0.072
 "DGX Spark (MTP speculative, Talos)",6950,system,NVIDIA,qwen3.8-27b,Dense,BF16,27.8,27.8,agent-turn,8192,512,4,8.42,27.62,11343.1,72031.9,0.0539,159.6,0.173
 "DGX Spark (MTP speculative, Talos)",6950,system,NVIDIA,qwen3.8-27b,Dense,BF16,27.8,27.8,agent-long,32768,256,1,8.77,4.44,28597.7,57661.6,0.0173,163.9,0.027
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,chat,128,256,1,403.54,360.06,78.6,679.3,1.4711,710.0,0.507
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,chat,128,256,1,37.62,37.04,132.6,6910.8,0.1447,124.7,0.297
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,chat,128,256,4,188.5,666.34,123.2,1439.7,2.6694,739.4,0.901
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,chat,128,256,4,22.25,86.59,356.8,11818.9,0.3383,146.9,0.589
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,users,1024,256,1,467.17,394.91,101.8,647.7,1.5426,706.0,0.559
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,users,1024,256,1,37.56,36.29,263.7,7052.9,0.1418,139.4,0.26
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,users,1024,256,2,313.44,508.69,130.1,930.8,2.0213,717.3,0.709
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,users,1024,256,2,30.69,58.66,414.3,8723.2,0.2291,144.6,0.406
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,users,1024,256,4,188.33,662.48,162.1,1516.2,2.5878,736.9,0.899
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,users,1024,256,4,21.85,82.96,655.0,12326.8,0.3241,151.4,0.548
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,users,1024,256,8,114.49,759.67,329.1,2522.4,3.0091,747.3,1.017
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,users,1024,256,8,15.83,120.16,885.9,16999.1,0.4694,154.3,0.779
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,users,1024,256,16,10.83,163.97,1308.3,24856.2,0.6405,163.8,1.001
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,users,1024,256,32,6.86,206.72,2055.6,39231.7,0.8075,154.7,1.336
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,power,1024,512,1,473.84,429.13,114.3,1192.7,0.8381,758.0,0.566
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,power,1024,512,1,37.51,36.89,256.3,13880.4,0.072,138.2,0.267
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,power,1024,512,16,11.38,175.48,1579.9,46496.2,0.3427,163.7,1.072
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,power,1024,512,32,7.32,224.65,2640.1,72411.3,0.4388,152.2,1.476
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,codegen,1024,1024,1,560.89,514.32,170.8,1919.5,0.5208,763.8,0.673
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,codegen,1024,1024,1,37.37,37.03,275.0,27653.0,0.0362,140.7,0.263
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,codegen,1024,1024,4,209.28,776.63,331.2,5172.9,0.765,794.1,0.978
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,codegen,1024,1024,4,23.44,92.39,673.4,44321.7,0.0902,156.6,0.59
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,agent-turn,8192,512,1,528.11,274.02,899.6,1866.2,0.5357,738.2,0.371
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,agent-turn,8192,512,1,37.37,32.72,1975.5,15648.2,0.0639,143.0,0.229
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,agent-turn,8192,512,4,128.9,402.72,1103.8,5067.2,0.7867,761.8,0.529
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,agent-turn,8192,512,4,19.76,69.67,3458.3,29315.5,0.1361,160.3,0.435
+"QuietBox 2 (tt-lab, MTP speculative, Talos)",9999,system,Tenstorrent,qwen4-35b-a3b,Hybrid MoE,BFP4/BFP8,35,3,agent-long,32768,256,1,439.93,86.34,2296.9,2854.3,0.3503,775.6,0.111
+DGX Spark (vLLM nightly),6950,system,NVIDIA,qwen4-35b-a3b,Hybrid MoE,FP8,35,3,agent-long,32768,256,1,37.25,16.85,8347.7,15192.8,0.0658,160.1,0.105

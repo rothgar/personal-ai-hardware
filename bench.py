@@ -493,6 +493,8 @@ def bench_cmd(mc: dict, d: dict, model: dict, pm: dict, served: str, isl: int, o
     ]
     if prefix:   # the first `prefix` tokens of every prompt are the same (a resent agent context)
         args += ["--random-prefix-len", str(prefix)]
+    if mc.get("client", "vllm") == "vllm":   # e.g. --trust-remote-code for a custom tokenizer (vllm bench serve only)
+        args += [str(x) for x in model.get("client_args", [])]
     temp = model.get("temperature", d.get("temperature"))
     if temp is not None:
         args += ["--temperature", str(temp)]
